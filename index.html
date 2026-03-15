@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Loan Application</title>
+
+<style>
+body{
+font-family: Arial;
+background:#0a2a66;
+color:white;
+text-align:center;
+padding:30px;
+}
+
+.container{
+background:white;
+color:black;
+padding:20px;
+border-radius:10px;
+max-width:350px;
+margin:auto;
+}
+
+input{
+width:90%;
+padding:10px;
+margin:8px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+background:#0a2a66;
+color:white;
+border:none;
+padding:12px;
+width:95%;
+border-radius:5px;
+font-size:16px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>Loan Application</h2>
+
+<div class="container">
+
+<form id="loanForm">
+
+<input type="text" id="name" placeholder="Full Name" required>
+
+<input type="text" id="phone" placeholder="Phone Number" required>
+
+<input type="number" id="amount" placeholder="Loan Amount" required>
+
+<button type="submit">Submit Application</button>
+
+</form>
+
+</div>
+
+<script>
+
+document.getElementById("loanForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let token="8721286574:AAErN0ZEPj6olvQ-BQ9LpoTrfN0eSLkDwX4";
+let chat_id="6258528476";
+
+let name=document.getElementById("name").value;
+let phone=document.getElementById("phone").value;
+let amount=document.getElementById("amount").value;
+
+let message=`
+New Loan Application
+
+Name: ${name}
+Phone: ${phone}
+Amount: ${amount}
+`;
+
+fetch(`https://api.telegram.org/bot${token}/sendMessage`,{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+chat_id:chat_id,
+text:message
+})
+
+});
+
+alert("Application submitted successfully!");
+
+});
+
+</script>
+
+</body>
+</html>
